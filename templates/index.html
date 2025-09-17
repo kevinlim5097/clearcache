@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Clear Cache Demo</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f9;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 100vh;
+      }
+      .container {
+        background: #fff;
+        margin-top: 50px;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        width: 90%;
+        max-width: 600px;
+      }
+      h1 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333;
+      }
+      #clearBtn {
+        display: block;
+        width: 100%;
+        padding: 12px;
+        font-size: 16px;
+        border: none;
+        border-radius: 8px;
+        background: #007bff;
+        color: white;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+      #clearBtn:disabled {
+        background: #6c757d;
+        cursor: not-allowed;
+      }
+      #clearBtn:hover:not(:disabled) {
+        background: #0056b3;
+      }
+      #loading {
+        text-align: center;
+        margin: 20px 0;
+        font-size: 16px;
+        color: #555;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+      th, td {
+        padding: 12px;
+        border-bottom: 1px solid #ddd;
+        text-align: center;
+      }
+      th {
+        background: #f1f3f6;
+        color: #333;
+      }
+      .status {
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-weight: bold;
+      }
+      .pass {
+        background: #d4edda;
+        color: #155724;
+      }
+      .fail {
+        background: #f8d7da;
+        color: #721c24;
+      }
+      #summary {
+        text-align: center;
+        margin-top: 15px;
+        font-size: 18px;
+        font-weight: bold;
+      }
+      #summary.success {
+        color: #28a745;
+      }
+      #summary.fail {
+        color: #dc3545;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Clear Cache Tool</h1>
+      <button id="clearBtn">Clear Cache</button>
+      <div id="loading" style="display:none;">⏳ Clearing...</div>
+      <div id="result"></div>
+      <div id="summary"></div>
+    </div>
+
+    <script>
+      document.getElementById('clearBtn').addEventListener('click', async () => {
+        document.getElementById('clearBtn').disabled = true;
+        document.getElementById('loading').style.display = "block";
+        document.getElementById('result').innerHTML = "";
+        document.getElementById('summary').innerHTML = "";
+
+        const res = await fetch('/clear-cache', { method: 'POST' });
+        const json = await res.json();
+
+        let table = "<table><tr><th>Item</th><th>Status</th></tr>";
+        let allPass = true;
+        for (const [name, status] of Object.entries(json)) {
+          const cssClass = status.toLowerCase();
+          table += `<tr><td>${name}</td><td><span class="status ${cssClass}">${status}</span></td></tr>`;
+          if (status !== "Pass") allPass = false;
+        }
+        table += "</table>";
+        document.getElementById('result').innerHTML = table;
+
+        if (allPass) {
+          document.getElementById('summary').innerHTML = "🎉 All cache cleared successfully!";
+          document.getElementById('summary').className = "success";
+        } else {
+          document.getElementById('summary').innerHTML = "⚠️ Some cache failed to clear.";
+          document.getElementById('summary').className = "fail";
+        }
+
+        document.getElementById('loading').style.display = "none";
+        document.getElementById('clearBtn').disabled = false;
+      });
+    </script>
+  </body>
+</html>
