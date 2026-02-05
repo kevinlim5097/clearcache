@@ -4,12 +4,12 @@ import requests
 app = Flask(__name__)
 
 URLS = {
-    "SG_Promotions": "https://www.12play21.com/api/v1/sg/revalidate?tag=promotions",
-    "SG_HomeBanners": "https://www.12play21.com/api/v1/sg/revalidate?tag=homeBanners",
-    "SG_Translations": "https://www.12play21.com/api/v1/sg/revalidate?tag=translations",
-    "MY_Promotions": "https://www.12play21.com/api/v1/my/revalidate?tag=promotions",
-    "MY_HomeBanners": "https://www.12play21.com/api/v1/my/revalidate?tag=homeBanners",
-    "MY_Translations": "https://www.12play21.com/api/v1/my/revalidate?tag=translations",
+    "SG_Promotions": "https://www.12play22.com/api/v1/sg/revalidate?tag=promotions",
+    "SG_HomeBanners": "https://www.12play22.com/api/v1/sg/revalidate?tag=homeBanners",
+    "SG_Translations": "https://www.12play22.com/api/v1/sg/revalidate?tag=translations",
+    "MY_Promotions": "https://www.12play22.com/api/v1/my/revalidate?tag=promotions",
+    "MY_HomeBanners": "https://www.12play22.com/api/v1/my/revalidate?tag=homeBanners",
+    "MY_Translations": "https://www.12play22.com/api/v1/my/revalidate?tag=translations",
 }
 
 @app.route("/")
