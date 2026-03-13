@@ -10,6 +10,12 @@ URLS = {
     "MY_Promotions": "https://www.12play22.com/api/v1/my/revalidate?tag=promotions",
     "MY_HomeBanners": "https://www.12play22.com/api/v1/my/revalidate?tag=homeBanners",
     "MY_Translations": "https://www.12play22.com/api/v1/my/revalidate?tag=translations",
+    "TH_Promotions": "https://www.12play22.com/api/v1/th/revalidate?tag=promotions",
+    "TH_HomeBanners": "https://www.12play22.com/api/v1/th/revalidate?tag=homeBanners",
+    "TH_Translations": "https://www.12play22.com/api/v1/th/revalidate?tag=translations",
+    "VN_Promotions": "https://www.12play22.com/api/v1/vn/revalidate?tag=promotions",
+    "VN_HomeBanners": "https://www.12play22.com/api/v1/vn/revalidate?tag=homeBanners",
+    "VN_Translations": "https://www.12play22.com/api/v1/vn/revalidate?tag=translations",
 }
 
 @app.route("/")
